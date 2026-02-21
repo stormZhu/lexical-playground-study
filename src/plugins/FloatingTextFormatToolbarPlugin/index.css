@@ -10,7 +10,7 @@
   display: flex;
   background: #fff;
   padding: 4px;
-  vertical-align: middle;
+  vertical-align: middle;  /* 垂直居中对齐，确保内联元素与周围文本对齐 */
   position: absolute;
   top: 0;
   left: 0;
@@ -18,9 +18,9 @@
   opacity: 0;
   box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.3);
   border-radius: 8px;
-  transition: opacity 0.5s;
+  transition: opacity 0.5s;  /* 透明度过渡动画，实现淡入淡出效果 */
   height: 35px;
-  will-change: transform;
+  will-change: transform;  /* 性能优化：提示浏览器该元素会变化，提前优化渲染 */
 }
 
 .floating-text-format-popup button.popup-item {
@@ -42,7 +42,7 @@
 }
 
 .floating-text-format-popup button.popup-item i.format {
-  background-size: contain;
+  background-size: contain;  /* 保持图标比例完整显示，不裁剪不拉伸 */
   height: 18px;
   width: 18px;
   margin-top: 2px;
@@ -73,17 +73,17 @@
   background: none;
   border-radius: 10px;
   padding: 8px;
-  vertical-align: middle;
-  -webkit-appearance: none;
-  -moz-appearance: none;
+  vertical-align: middle;  /* 垂直居中对齐 */
+  -webkit-appearance: none;  /* 移除浏览器默认下拉箭头样式 (Safari/Chrome) */
+  -moz-appearance: none;  /* 移除浏览器默认下拉箭头样式 (Firefox) */
   width: 70px;
   font-size: 14px;
   color: #777;
-  text-overflow: ellipsis;
+  text-overflow: ellipsis;  /* 文本溢出时显示省略号 */
 }
 
 .floating-text-format-popup select.code-language {
-  text-transform: capitalize;
+  text-transform: capitalize;  /* 首字母大写，用于代码语言名称显示 */
   width: 130px;
 }
 
@@ -104,7 +104,7 @@
   display: flex;
   width: 20px;
   height: 20px;
-  user-select: none;
+  user-select: none;  /* 禁止用户选中文本/图标，避免误选中 */
   margin-right: 8px;
   line-height: 16px;
   background-size: contain;
@@ -125,7 +125,7 @@
   margin-left: -25px;
   margin-top: 11px;
   margin-right: 10px;
-  pointer-events: none;
+  pointer-events: none;  /* 禁止鼠标事件，让点击穿透到下方的 select 元素 */
 }
 
 .floating-text-format-popup .divider {

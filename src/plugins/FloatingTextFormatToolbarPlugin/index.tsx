@@ -341,17 +341,17 @@ function useFloatingTextFormatToolbar(
       if (editor.isComposing()) {
         return;
       }
-      const selection = $getSelection();
-      const nativeSelection = getDOMSelection(editor._window);
-      const rootElement = editor.getRootElement();
+      const selection = $getSelection();  // Lexical 选区
+      const nativeSelection = getDOMSelection(editor._window);  // 浏览器原生选区 
+      const rootElement = editor.getRootElement();  // 编辑器根 DOM 元素
 
       if (
-        nativeSelection !== null &&
-        (!$isRangeSelection(selection) ||
-          rootElement === null ||
-          !rootElement.contains(nativeSelection.anchorNode))
-      ) {
-        setIsText(false);
+        nativeSelection !== null &&   // 浏览器有选区
+        (!$isRangeSelection(selection) ||  // Lexical 选区不是范围选区  用户点击了图片等节点选区，不是文本选区
+          rootElement === null ||  // 编辑器根元素不存在  编辑器已卸载
+          !rootElement.contains(nativeSelection.anchorNode))  // 选区在编辑器外部（如选中了页面其他内容）
+      ) { 
+        setIsText(false);  // 不显示工具栏. isText 为 false，后面会直接return
         return;
       }
 
