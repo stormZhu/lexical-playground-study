@@ -1,8 +1,10 @@
 # 项目来源
 
 from lexical-playground
+
 github: https://github.com/facebook/lexical/tree/0.40.0__release
-项目代码 packages/lexical-playground
+
+项目代码目录 packages/lexical-playground
 
 # 项目创建
 
@@ -201,6 +203,19 @@ pnpm dev
 10 |  import _ from "lodash";
 
 
-修改 import _ from "lodash";  ->  import _ from "lodash-es";
+解决办法:
+删除 src/plugins/VersionsPlugin/index.tsx 的 import _ from 'lodash'; 
 为什么原本项目没问题？？是什么依赖导致的吗？
 ```
+
+## 问题2
+```
+Uncaught SyntaxError: The requested module '/src/appSettings.ts' does not provide an export named 'Settings' (at setupEnv.ts:9:27)
+
+解决办法:
+tsconfig.app.json  和  tsconfig.node.json 设置  verbatimModuleSyntax = false
+```
+
+# 效果预览
+
+![项目效果预览](./notes/snapshots/%E9%A1%B9%E7%9B%AE%E6%88%AA%E5%9B%BE.png)
